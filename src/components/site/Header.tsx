@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, Truck, ShieldCheck, Headphones, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useStore } from "@/lib/store";
 import { Logo } from "./Logo";
 
@@ -27,6 +28,20 @@ export function Header() {
     setOpen(false);
     void navigate({ to: "/shop", search: { q } });
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
@@ -71,20 +86,34 @@ export function Header() {
           </Link>
         </div>
       </div>
-      {open && (
-        <div className="fixed inset-0 z-50 bg-background p-6 lg:hidden">
-          <div className="flex items-center justify-between"><Logo /><button aria-label="Close menu" onClick={() => setOpen(false)}><X /></button></div>
-          <form onSubmit={submit} className="mt-6 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-3">
-            <Search className="h-4 w-4 text-muted-foreground" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="w-full bg-transparent outline-hidden" />
-          </form>
-          <nav className="mt-6 flex flex-col">
-            {nav.map((n) => (
-              <Link key={n.label} to={n.to} search={n.dept ? { dept: n.dept } : {}} onClick={() => setOpen(false)} className="border-b border-border py-4 text-xl font-semibold hover:text-primary">{n.label}</Link>
-            ))}
-          </nav>
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Main menu"
+            className="fixed inset-0 z-50 overflow-y-auto bg-background lg:hidden"
+          >
+            <div className="mx-auto flex min-h-full w-full max-w-md flex-col px-6 py-5">
+              <div className="flex items-center justify-between">
+                <Logo />
+                <button aria-label="Close menu" onClick={() => setOpen(false)} className="rounded-full border border-border p-2 hover:border-primary">
+                  <X />
+                </button>
+              </div>
+              <form onSubmit={submit} className="mt-6 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-3">
+                <Search className="h-4 w-4 text-muted-foreground" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" aria-label="Search products" className="w-full bg-transparent outline-hidden" />
+              </form>
+              <nav className="mt-6 flex flex-col pb-10">
+                {nav.map((n) => (
+                  <Link key={n.label} to={n.to} search={n.dept ? { dept: n.dept } : {}} onClick={() => setOpen(false)} className="border-b border-border py-4 text-xl font-semibold text-foreground hover:text-primary">{n.label}</Link>
+                ))}
+              </nav>
+            </div>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
