@@ -76,7 +76,7 @@ function Shop() {
           <Link key={d.key} to="/shop" search={{ dept: d.key }} className={`rounded-full border px-4 py-1.5 text-sm ${s.dept === d.key ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}>{d.label}</Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[240px_1fr]">
         <aside className="space-y-4 rounded-2xl border border-border bg-card/50 p-5">
           <label className="block text-sm font-medium">Search<input className={sel + " mt-1"} defaultValue={s.q ?? ""} onKeyDown={(e) => { if (e.key === "Enter") set({ q: e.currentTarget.value || undefined }); }} placeholder="Product name…" /></label>
           <label className="block text-sm font-medium">Category

@@ -22,7 +22,7 @@ function Cart() {
     return <div className="mx-auto max-w-xl px-4 py-24 text-center"><h1 className="text-3xl font-bold">Your cart is empty</h1><p className="mt-2 text-muted-foreground">Find something you love.</p><Link to="/shop" className="mt-6 inline-block rounded-full bg-gold px-8 py-3 font-semibold text-primary-foreground">Start shopping</Link></div>;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:px-6 lg:grid-cols-[1fr_360px]">
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-10 md:px-6 lg:grid-cols-[1fr_360px]">
       <div>
         <h1 className="mb-6 text-3xl font-bold">Shopping Cart</h1>
         <ul className="space-y-4">

@@ -8,7 +8,7 @@ export function Footer() {
   const [email, setEmail] = useState("");
   return (
     <footer className="mt-20 border-t border-border bg-card/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo />
           <p className="text-sm text-muted-foreground">Premium fashion, unbeatable prices. Clothing, footwear and accessories for men, women and kids, delivered across Kenya.</p>
