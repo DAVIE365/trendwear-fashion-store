@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## TrendWear
+- Catalogue, delivery fees and discount codes live in src/lib/catalog.ts for now; move to Lovable Cloud when admin is built (why: single source until a database exists).
+- Cart and wishlist are a React context in src/lib/store.tsx, persisted to localStorage after mount (why: avoids SSR hydration mismatches).
+- Site is dark-only: `dark` class on <html>, gold accent via `bg-gold`/`shadow-gold` utilities in styles.css.
